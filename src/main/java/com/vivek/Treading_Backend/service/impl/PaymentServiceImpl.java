@@ -34,6 +34,9 @@ public class PaymentServiceImpl implements PaymentService {
     @Value("${razorpay.api.secret}")
     private String apiSecretKey;
 
+    @Value("${frontend.url}")
+    private String frontendUrl;
+
 
     @Override
     public PaymentOrder createPaymentOrder(User user, Long amount, PaymentMethod paymentMethod) {
@@ -102,7 +105,7 @@ public class PaymentServiceImpl implements PaymentService {
             paymentLinkRequest.put("notify", notify);
             paymentLinkRequest.put("reminder_enable", true);
 //            paymentLinkRequest.put("callback_url", "url........ payment complete hone ke baad is url pe redirect hoga");
-            paymentLinkRequest.put("callback_url", "http://localhost:5173/wallet?payment_order_id="+payment_order_id);
+            paymentLinkRequest.put("callback_url", frontendUrl+"/wallet?payment_order_id="+payment_order_id);
             paymentLinkRequest.put("callback_method", "get");
 
             PaymentLink paymentLink = razorpay.paymentLink.create(paymentLinkRequest);

@@ -37,7 +37,7 @@ public class AppConfig {
 
     private CorsConfigurationSource corsconfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOriginPatterns(List.of(frontendUrl));
+        configuration.setAllowedOriginPatterns(List.of(frontendUrl, "https://viva-trading.vercel.app"));
         configuration.setAllowedMethods(List.of("*"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
